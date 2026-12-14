@@ -1,0 +1,53 @@
+1.
+List<Producto> productosAfiltrar = new List<Producto>()
+
+productosAfiltrar.AddRange(
+new Producto{
+Id = 1,
+Marca = Sony,
+Modelo = Auriculares
+}
+new Producto{
+Id = 2,
+Marca = Sony,
+Modelo = Celular
+}
+
+new Producto{
+Id = 3,
+Marca = Jbl,
+Modelo = Auriculares
+}
+
+new Producto{
+Id = 4,
+Marca = Sony,
+Modelo = Play
+}
+new Producto{
+Id = 5,
+Marca = Jbl,
+Modelo = Auriculares
+}
+
+new Producto{
+Id =6,
+Marca = Philips,
+Modelo = Parlantes
+}
+
+);
+
+var productosAgrupados = productosAfiltrar.Where(p => p.Modelo == "Auriculares").GroupBy(p => p.Marca);
+
+
+2. 
+public async Task<DataObject> ObtenerDatosAsync()
+{
+	var data = await API.Get()
+
+	if (data == null){throw new InvalidOperationException("Data vacía");}
+
+	return data as DataObject;
+}
+
